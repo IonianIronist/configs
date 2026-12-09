@@ -18,4 +18,12 @@ require("lazy").setup({
   checker = { enabled = false },
   change_detection = { notify = false },
   rocks = { enabled = false },
+  ui = {
+    -- Plain Unicode instead of Nerd Font icons when there is no Nerd Font
+    icons = vim.g.have_nerd_font and {} or {
+      cmd = "⌘", config = "🛠", event = "📅", ft = "📂", init = "⚙", keys = "🗝",
+      plugin = "🔌", runtime = "💻", require = "🌙", source = "📄", start = "🚀",
+      task = "📌", lazy = "💤 ",
+    },
+  },
 })

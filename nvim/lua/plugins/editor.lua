@@ -40,7 +40,9 @@ return {
   -- File tree
   {
     "preservim/nerdtree",
-    dependencies = { "ryanoasis/vim-devicons" },
+    dependencies = {
+      { "ryanoasis/vim-devicons", cond = function() return vim.g.have_nerd_font end },
+    },
     cmd = { "NERDTree", "NERDTreeToggle", "NERDTreeFind" },
     keys = { { "<Leader>t", "<cmd>NERDTreeToggle<CR>", desc = "Toggle file tree" } },
   },
@@ -54,13 +56,21 @@ return {
   { "airblade/vim-gitgutter", event = { "BufReadPre", "BufNewFile" } },
 
   -- Shows pending keymaps; new, but harmless and handy with a lot of <Leader> maps
-  { "folke/which-key.nvim", event = "VeryLazy", opts = { delay = 500 } },
+  {
+    "folke/which-key.nvim",
+    event = "VeryLazy",
+    opts = function()
+      return { delay = 500, icons = { mappings = vim.g.have_nerd_font } }
+    end,
+  },
 
   -- Needed by kotlin.nvim (package folders, moving files). Also a handy file editor: `-` opens the parent dir.
   {
     "stevearc/oil.nvim",
     lazy = false,
-    opts = {},
+    opts = function()
+      return { columns = vim.g.have_nerd_font and { "icon" } or {} }
+    end,
     keys = { { "-", "<cmd>Oil<CR>", desc = "Open parent directory" } },
   },
 }

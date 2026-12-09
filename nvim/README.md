@@ -146,7 +146,20 @@ vim-cool, autopairs, LuaSnip (now used by blink.cmp), telescope, nvim-dap.
 
 ## Terminal
 
-Icons need a Nerd Font in the terminal (on Windows, set it in Windows Terminal,
-e.g. "JetBrainsMono Nerd Font"). Copying to the Windows clipboard works in any
-terminal with OSC 52 support, which includes Windows Terminal. To paste from
-Windows, use the terminal's paste shortcut (`Ctrl+Shift+V`).
+Two settings depend on the terminal. Both are on by default, and off
+automatically inside WSL:
+
+| Setting | Default | Turn on or off with |
+| --- | --- | --- |
+| Icons (needs a Nerd Font in the terminal) | on, off in WSL | `export NVIM_NERD_FONT=1` or `0` |
+| Transparent background (terminal background shows through) | on, off in WSL | `export NVIM_TRANSPARENT=1` or `0` |
+
+Without a Nerd Font, file icons are left out, the status line uses plain
+separators, and the completion menu shows the kind as text ("Function").
+Transparency is off in WSL because the theme's colors are made for a dark
+background; on a light terminal everything except the cursor line became
+unreadable. With it off, Neovim draws tokyonight's own dark background.
+
+Copying to the Windows clipboard works in any terminal with OSC 52 support,
+which includes Windows Terminal. To paste from Windows, use the terminal's
+paste shortcut (`Ctrl+Shift+V`).

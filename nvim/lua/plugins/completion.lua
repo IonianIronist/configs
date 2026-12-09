@@ -24,6 +24,13 @@ return {
       snippets = { preset = "luasnip" },
       sources = { default = { "lsp", "snippets", "path", "buffer" } },
       completion = {
+        menu = {
+          draw = {
+            columns = vim.g.have_nerd_font
+                and { { "kind_icon" }, { "label", "label_description", gap = 1 } }
+              or { { "label", "label_description", gap = 1 }, { "kind" } },
+          },
+        },
         list = { selection = { preselect = true, auto_insert = false } },
         documentation = { auto_show = true, auto_show_delay_ms = 300 },
       },

@@ -1,12 +1,14 @@
 return {
-  -- Colorscheme: tokyonight moon, transparent, with the custom Telescope colors
+  -- Colorscheme: tokyonight moon with the custom Telescope colors. Transparent
+  -- (terminal background shows through) unless vim.g.transparent_bg is off:
+  -- on a light terminal, transparency leaves dark-theme text on a light background.
   {
     "folke/tokyonight.nvim",
     lazy = false,
     priority = 1000,
     config = function()
       require("tokyonight").setup({
-        transparent = true,
+        transparent = vim.g.transparent_bg,
         style = "moon",
         on_highlights = function(hl, c)
           local prompt = "#2d3149"
@@ -23,18 +25,36 @@ return {
     end,
   },
 
-  { "nvim-tree/nvim-web-devicons", lazy = true },
+  -- File icons: only with a Nerd Font. Plugins that use them fall back to
+  -- no icons when this plugin is disabled.
+  {
+    "nvim-tree/nvim-web-devicons",
+    lazy = true,
+    cond = function() return vim.g.have_nerd_font end,
+  },
 
   {
     "nvim-lualine/lualine.nvim",
     dependencies = { "nvim-tree/nvim-web-devicons" },
-    opts = { options = { theme = "tokyonight" } },
+    opts = function()
+      local options = { theme = "tokyonight" }
+      if not vim.g.have_nerd_font then
+        options.icons_enabled = false
+        -- The default separators are Nerd Font glyphs too
+        options.component_separators = { left = "|", right = "|" }
+        options.section_separators = { left = "", right = "" }
+      end
+      return { options = options }
+    end,
   },
 
   {
     "alvarosevilla95/luatab.nvim",
     dependencies = { "nvim-tree/nvim-web-devicons" },
-    opts = {},
+    opts = function()
+      if vim.g.have_nerd_font then return {} end
+      return { devicon = function() return "" end }
+    end,
   },
 
   { "karb94/neoscroll.nvim", opts = {} },
@@ -54,7 +74,16 @@ return {
   {
     "folke/trouble.nvim",
     cmd = "Trouble",
-    opts = {},
+    opts = function()
+      if vim.g.have_nerd_font then return {} end
+      return {
+        icons = {
+          indent = { fold_open = "v ", fold_closed = "> " },
+          folder_closed = "+ ",
+          folder_open = "- ",
+        },
+      }
+    end,
     keys = {
       { "<leader>xx", "<cmd>Trouble diagnostics toggle<CR>", desc = "Diagnostics (Trouble)" },
       { "<leader>xw", "<cmd>Trouble diagnostics toggle<CR>", desc = "Workspace diagnostics (Trouble)" },
